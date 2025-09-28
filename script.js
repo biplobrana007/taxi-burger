@@ -83,7 +83,7 @@ const displayFood = (foods) => {
       let cartToOpen = document.getElementById(`cart-${id}`);
       if (cartToOpen !== null) {
         cartToOpen.classList.remove("hidden");
-        cartToOpen.classList.add("flex")
+        cartToOpen.classList.add("flex");
       }
 
       console.log(document.getElementById(`cart-${id}`));
@@ -135,12 +135,11 @@ cartContainer.addEventListener("click", (e) => {
   const detuctedPrice = Number(cartTotal) - totalSingleCartPrice;
   const cartToClose = btn.parentNode.parentNode.parentNode;
   console.log(cartToClose);
-  if (
-    btn.className.includes("close-cart-btn")
-  ) {
+  if (btn.className.includes("close-cart-btn")) {
     document.getElementById("cart-total").innerText = detuctedPrice;
     cartToClose.classList.add("hidden");
     cartToClose.classList.remove("flex");
+    btn.parentNode.parentNode.parentNode.children[1].children[0].children[1].children[0].innerText = "0";
   }
 });
 
